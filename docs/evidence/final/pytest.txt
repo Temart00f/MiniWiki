@@ -1,0 +1,5 @@
+exec
+/bin/zsh -lc '.venv/bin/python -m pytest -q' in /Users/artur/Desktop/repos/MiniWiki
+ succeeded in 1606ms:
+.......................................                                  [100%]
+39 passed in 1.39s

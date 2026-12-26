@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!app/
+!app/**
+!scripts/
+!scripts/boot.py
+**/__pycache__

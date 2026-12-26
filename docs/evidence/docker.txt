@@ -1,0 +1,8 @@
+20.12.2026 · macOS Apple Silicon · Docker Engine 29.8.2 · Compose 5.5.1
+docker compose up --build -d --wait → miniwiki-wiki-1 Healthy
+docker compose down → docker compose up -d --wait → Healthy
+Сравнение SHA-256 файлов /data/wiki.db и /data/initial-password до и после
+пересоздания контейнера показало полное совпадение. Секреты не выводились.
+GET http://127.0.0.1:8000/health → {"ok":true}
+GET / → MiniWiki · База знаний
+SELECT count(*) FROM pages → 5

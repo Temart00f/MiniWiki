@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MiniWiki · База знаний</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+  <script defer src="/static/wiki.js"></script>
+</head>
+<body>
+<section id="login" hidden>
+  <div class="splash"><div class="brand"><img src="/static/mark.svg" alt="">MiniWiki</div>
+    <div><small>БАЗА ЗНАНИЙ</small><h1>Связи между<br>идеями.</h1></div>
+    <div class="lines" aria-hidden="true"></div>
+  </div>
+  <form id="signin">
+    <small>MINIWIKI</small><h2>Вход в библиотеку</h2>
+    <label>Логин<input name="username" autocomplete="username" required placeholder="Ваш логин"></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required placeholder="Ваш пароль"></label>
+    <button class="primary">Войти <span>→</span></button>
+    <p role="alert" id="loginerror"></p>
+  </form>
+</section>
+<div id="workspace" hidden>
+  <aside id="sidebar">
+    <div class="brand"><img src="/static/mark.svg" alt="">MiniWiki<button class="mobile" id="closemenu" aria-label="Закрыть меню">×</button></div>
+    <button id="new" class="primary">＋　Создать страницу</button>
+    <button id="home">Все страницы</button>
+    <small>ДЕРЕВО СТРАНИЦ</small><nav id="tree"></nav>
+    <small>ТЕГИ</small><div class="tags" id="tags"></div>
+    <div class="sidebottom">
+      <button id="users">Пользователи</button>
+      <a id="export" href="/api/export" download>Скачать архив<span>↓</span></a>
+      <div class="profile"><b id="avatar"></b><div><strong id="name"></strong><small id="role"></small></div>
+        <button id="logout" title="Выйти" aria-label="Выйти">Выйти</button></div>
+    </div>
+  </aside>
+  <main>
+    <header><button class="mobile" id="menu" aria-label="Меню">☰</button><span id="crumb">Библиотека</span>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input id="query" type="search" aria-label="Поиск" placeholder="Поиск по статьям"><kbd>⌘ K</kbd></label></header>
+    <section id="browse">
+      <div class="row"><small id="counter"></small><button id="reset" hidden>Сбросить фильтры ×</button></div>
+      <h1 id="heading"></h1><div id="results"></div>
+    </section>
+    <section id="article" hidden>
+      <div class="row"><small id="updated"></small><div class="actions"><button id="edit">Изменить</button><button id="remove" class="danger">Удалить</button></div></div>
+      <h1 id="title"></h1><div class="tags" id="labels"></div><article id="content"></article>
+    </section>
+    <form id="editor" hidden>
+      <div class="row"><h2 id="editorTitle"></h2><div class="actions"><button id="cancel" type="button">Отмена</button><button class="primary">Сохранить</button></div></div>
+      <label>Заголовок<input id="caption" maxlength="140" placeholder="Название статьи" required></label>
+      <div class="grid"><label>Путь страницы<input id="path" maxlength="180" required placeholder="/docs/nlp"></label>
+      <label>Теги через запятую<input id="keywords" placeholder="public, nlp"></label></div>
+      <p class="hint">Добавьте тег public, чтобы открыть статью читателям.</p>
+      <div class="grid panes"><div><div class="row"><small>MARKDOWN</small><div id="format"><button type="button" data-wrap="**" title="Полужирный"><b>B</b></button><button type="button" data-wrap="*" title="Курсив"><i>I</i></button><button type="button" data-wrap="## " title="Заголовок">H2</button><button type="button" data-wrap="`" title="Код">&lt;/&gt;</button></div></div>
+      <textarea id="body" aria-label="Markdown" placeholder="Начните писать…" maxlength="100000"></textarea></div>
+      <div><div class="row"><small>ПРЕДПРОСМОТР</small></div><article id="preview"></article></div></div>
+    </form>
+    <section id="accounts" hidden>
+      <small>АДМИНИСТРИРОВАНИЕ</small><h1>Пользователи</h1>
+      <form id="invite"><label>Логин<input name="username" required maxlength="48" autocomplete="off"></label>
+        <label>Пароль<input name="password" autocomplete="new-password" type="password" minlength="10" placeholder="От 10 символов" required></label>
+        <label>Роль<select name="role"><option value="reader">Читатель</option><option value="editor">Редактор</option><option value="admin">Администратор</option></select></label>
+        <button class="primary">Добавить</button></form>
+      <div id="people"></div>
+    </section>
+  </main>
+</div>
+<div role="status" id="notice" hidden></div>
+</body></html>

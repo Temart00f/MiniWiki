@@ -1,0 +1,56 @@
+MiniWiki · Codex · 19.12.2026
+Проверка из корня рабочей копии. Для Chrome использована отдельная временная БД.
+
+$ python --version
+$ python -m pytest -q
+$ ruff check app tests scripts .agents/skills
+$ node --check app/static/wiki.js
+$ node --check tests/browser.test.cjs
+$ python scripts/run_skill.py all
+$ diff -qr .agents .gigacode
+$ git fsck --full
+Python 3.12.16
+.......................................                                  [100%]
+39 passed in 1.40s
+All checks passed!
+MiniWiki  /  .agents/skills/wiki-api/SKILL.md
+.agents/skills/wiki-api/references/contract.md
+python -m pytest -q tests/test_pages.py tests/test_search.py
+................                                                         [100%]
+16 passed in 0.50s
+MiniWiki  /  .agents/skills/wiki-access/SKILL.md
+python .agents/skills/wiki-access/scripts/check.py
+wiki-access | login, roles, navigation, Markdown
+............                                                             [100%]
+12 passed in 0.52s
+MiniWiki  /  .agents/skills/wiki-export/SKILL.md
+python .agents/skills/wiki-export/scripts/check.py
+wiki-export | ZIP, UTF-8, nested paths, permissions
+.....                                                                    [100%]
+5 passed in 0.23s
+MiniWiki  /  .agents/skills/wiki-handoff/SKILL.md
+python .agents/skills/wiki-handoff/scripts/check.py
+wiki-handoff | PROJECT.md OK (11 lines)
+wiki-handoff | PROGRESS.md OK (28 lines)
+wiki-handoff | DECISIONS.md OK (19 lines)
+wiki-handoff | GOTCHAS.md OK (11 lines)
+notice: HEAD points to an unborn branch (main)
+notice: No default references
+
+$ node --test tests/browser.test.cjs
+✔ MiniWiki в Chrome (4372.951708ms)
+ℹ Администратор создал редактора и читателя. Первичный пароль удалён.
+ℹ Поиск и тег работают в обоих порядках. Снятие тега сохраняет запрос.
+ℹ Редактор проверил предпросмотр, сохранение, правку и прямую ссылку. Экспорт запрещён.
+ℹ Читатель видит только public. Проверены дерево, теги, поиск и мобильное меню.
+ℹ ZIP совпал с БД. Перезапуск сохранил сессию и статью. Удаление подтверждено.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4521.037292
+
+Docker Compose не запускался. На машине отсутствует команда docker.

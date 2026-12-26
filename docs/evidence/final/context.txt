@@ -1,0 +1,2 @@
+user
+Проверь MiniWiki в новом сеансе без изменения исходников. Прочитай AGENTS.md, правила, docs/ai и кратко укажи следующий шаг по PROGRESS.md. Примени $wiki-api $wiki-access $wiki-export $wiki-handoff по их SKILL.md и references. Обязательно вызови по очереди отдельными командами .venv/bin/python scripts/run_skill.py wiki-api и аналогично для каждого из остальных трёх по имени. В конце .venv/bin/python -m pytest -q. Временная тестовая БД разрешена. Не редактируй документы и код.

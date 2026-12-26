@@ -1,0 +1,21 @@
+MiniWiki  /  .agents/skills/wiki-api/SKILL.md
+.agents/skills/wiki-api/references/contract.md
+python -m pytest -q tests/test_pages.py tests/test_search.py
+................                                                         [100%]
+16 passed in 0.49s
+MiniWiki  /  .agents/skills/wiki-access/SKILL.md
+python .agents/skills/wiki-access/scripts/check.py
+wiki-access | login, roles, navigation, Markdown
+............                                                             [100%]
+12 passed in 0.50s
+MiniWiki  /  .agents/skills/wiki-export/SKILL.md
+python .agents/skills/wiki-export/scripts/check.py
+wiki-export | ZIP, UTF-8, nested paths, permissions
+.....                                                                    [100%]
+5 passed in 0.22s
+MiniWiki  /  .agents/skills/wiki-handoff/SKILL.md
+python .agents/skills/wiki-handoff/scripts/check.py
+wiki-handoff | PROJECT.md OK (11 lines)
+wiki-handoff | PROGRESS.md OK (55 lines)
+wiki-handoff | DECISIONS.md OK (24 lines)
+wiki-handoff | GOTCHAS.md OK (17 lines)

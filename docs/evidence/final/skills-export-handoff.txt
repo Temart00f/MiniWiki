@@ -1,0 +1,18 @@
+exec
+/bin/zsh -lc '.venv/bin/python scripts/run_skill.py wiki-export' in /Users/artur/Desktop/repos/MiniWiki
+ succeeded in 418ms:
+MiniWiki  /  .agents/skills/wiki-export/SKILL.md
+python .agents/skills/wiki-export/scripts/check.py
+wiki-export | ZIP, UTF-8, nested paths, permissions
+.....                                                                    [100%]
+5 passed in 0.23s
+
+exec
+/bin/zsh -lc '.venv/bin/python scripts/run_skill.py wiki-handoff' in /Users/artur/Desktop/repos/MiniWiki
+ succeeded in 0ms:
+MiniWiki  /  .agents/skills/wiki-handoff/SKILL.md
+python .agents/skills/wiki-handoff/scripts/check.py
+wiki-handoff | PROJECT.md OK (11 lines)
+wiki-handoff | PROGRESS.md OK (30 lines)
+wiki-handoff | DECISIONS.md OK (19 lines)
+wiki-handoff | GOTCHAS.md OK (11 lines)

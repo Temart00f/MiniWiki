@@ -1,0 +1,1067 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MiniWiki",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/login": {
+      "post": {
+        "tags": [
+          "Пользователи"
+        ],
+        "summary": "Login",
+        "description": "Начать сессию на 12 часов. Браузер сохранит HttpOnly cookie.",
+        "operationId": "login_api_login_post",
+        "parameters": [
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "tags": [
+          "Пользователи"
+        ],
+        "summary": "Logout",
+        "description": "Отозвать сессию в БД и удалить cookie.",
+        "operationId": "logout_api_logout_post",
+        "parameters": [
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": [
+          "Пользователи"
+        ],
+        "summary": "Profile",
+        "description": "Показать текущий логин и роль.",
+        "operationId": "profile_api_me_get",
+        "parameters": [
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "tags": [
+          "Пользователи"
+        ],
+        "summary": "Users",
+        "description": "Список пользователей для администратора.",
+        "operationId": "users_api_users_get",
+        "parameters": [
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Profile"
+                  },
+                  "title": "Response Users Api Users Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Пользователи"
+        ],
+        "summary": "Register",
+        "description": "Создать пользователя. Пароль от 10 символов.",
+        "operationId": "register_api_users_post",
+        "parameters": [
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewUser"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/export": {
+      "get": {
+        "tags": [
+          "Экспорт"
+        ],
+        "summary": "Export",
+        "description": "Скачать исходный Markdown всех страниц с сохранением каталогов. Только admin.",
+        "operationId": "export_api_export_get",
+        "parameters": [
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/preview": {
+      "post": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Preview",
+        "description": "Показать очищенную разметку без записи в базу.",
+        "operationId": "preview_api_preview_post",
+        "parameters": [
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Draft"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pages": {
+      "post": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Create",
+        "description": "Создать статью по уникальному пути.",
+        "operationId": "create_api_pages_post",
+        "parameters": [
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Page"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Listing",
+        "description": "Найти по заголовку, тексту или пути, дополнительно отфильтровать по тегу.",
+        "operationId": "listing_api_pages_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pages/{page_id}": {
+      "put": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Update",
+        "description": "Сохранить версию или вернуть 409 при конфликте.",
+        "operationId": "update_api_pages__page_id__put",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Page Id"
+            }
+          },
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Delete",
+        "description": "Удалить только выбранную запись, сохраняя вложенные пути.",
+        "operationId": "delete_api_pages__page_id__delete",
+        "parameters": [
+          {
+            "name": "page_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Page Id"
+            }
+          },
+          {
+            "name": "x-wiki",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Для изменения данных передайте 1",
+              "default": "",
+              "title": "X-Wiki"
+            },
+            "description": "Для изменения данных передайте 1"
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pages/{path}": {
+      "get": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Read",
+        "description": "Прочитать статью по полному пути, например /api/pages/docs/nlp.",
+        "operationId": "read_api_pages__path__get",
+        "parameters": [
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Path"
+            }
+          },
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tags": {
+      "get": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Tags",
+        "description": "Вернуть уникальные теги видимых страниц.",
+        "operationId": "tags_api_tags_get",
+        "parameters": [
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tree": {
+      "get": {
+        "tags": [
+          "Страницы"
+        ],
+        "summary": "Tree",
+        "description": "Построить иерархию видимых страниц, сохраняя промежуточные каталоги.",
+        "operationId": "tree_api_tree_get",
+        "parameters": [
+          {
+            "name": "wiki_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Wiki Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Сервис"
+        ],
+        "summary": "Health",
+        "description": "Проверить подключение к таблице страниц.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Article": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Body"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 180,
+            "title": "Path"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 140,
+            "title": "Title"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Tags"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "updated": {
+            "type": "string",
+            "title": "Updated"
+          },
+          "html": {
+            "type": "string",
+            "title": "Html"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body",
+          "path",
+          "title",
+          "version",
+          "id",
+          "updated",
+          "html"
+        ],
+        "title": "Article"
+      },
+      "Draft": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Body"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "title": "Draft"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Login": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,48}$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Login"
+      },
+      "NewUser": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{1,48}$",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 10,
+            "format": "password",
+            "title": "Password",
+            "writeOnly": true
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "editor",
+              "reader"
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password",
+          "role"
+        ],
+        "title": "NewUser"
+      },
+      "Page": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Body"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 180,
+            "title": "Path"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 140,
+            "title": "Title"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body",
+          "path",
+          "title"
+        ],
+        "title": "Page"
+      },
+      "Profile": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "role"
+        ],
+        "title": "Profile"
+      },
+      "Revision": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "maxLength": 100000,
+            "title": "Body"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 180,
+            "title": "Path"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 140,
+            "title": "Title"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Tags"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body",
+          "path",
+          "title",
+          "version"
+        ],
+        "title": "Revision"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
