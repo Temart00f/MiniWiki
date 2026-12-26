@@ -112,3 +112,20 @@ WIKI_TEST_DOCKER=1 node --test tests/browser.test.cjs
 Новая сессия начинает с docs/ai/PROGRESS.md и docs/ai/PROJECT.md. Вызов по имени
 в новом чате, например «Примени $wiki-access к MiniWiki и покажи результат».
 Протоколы реального прогона команд сохранены в docs/evidence.
+
+## Используемый стек
+
+| Технология | Для чего используется |
+|---|---|
+| Python 3.12 | Язык серверной части |
+| FastAPI и Uvicorn | REST API и запуск веб-сервера |
+| OpenAPI и Swagger UI | Документация и проверка запросов к API |
+| SQLite | Хранение статей, пользователей и сессий |
+| HTML, CSS и JavaScript | Интерфейс, редактор и запросы к API |
+| Mistune и Bleach | Преобразование Markdown и очистка HTML |
+| cryptography (Argon2id) | Хеширование и проверка паролей |
+| zipfile | Выгрузка исходных Markdown-файлов в ZIP |
+| Docker и Compose | Сборка, запуск и хранение данных в томе |
+| pytest и HTTPX | Автоматические тесты сервера и API |
+| Playwright и Chrome | Сквозная проверка в браузере |
+| Ruff | Статическая проверка Python-кода |
